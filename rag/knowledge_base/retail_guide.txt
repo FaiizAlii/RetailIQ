@@ -1,0 +1,43 @@
+StockPulse Lite - Retail Business Knowledge Base
+
+1. Revenue
+Revenue is the total money generated from selling products.
+Revenue = Quantity Sold × Unit Price.
+
+2. Orders
+An order represents a customer purchase transaction.
+Total Orders = Count of Unique Invoice Numbers.
+
+3. Average Order Value (AOV)
+AOV measures the average revenue generated per order.
+AOV = Total Revenue / Total Orders.
+
+4. Inventory Management
+Inventory management means tracking products available in stock.
+Businesses should monitor stock levels to avoid overstocking and stockouts.
+
+5. Sales Analysis
+Sales analysis helps businesses understand revenue trends,
+customer purchasing behavior, product performance and seasonal patterns.
+
+6. Customer Analysis
+Customer analysis identifies purchasing frequency,
+customer retention and repeat purchase behavior.
+
+7. Product Performance
+Top-selling products generate higher sales revenue or sales quantity.
+Businesses can use product performance analysis to make inventory decisions.
+
+8. Monthly Performance
+Monthly revenue and order trends help businesses identify
+growth patterns and seasonal changes.
+
+9. Returns and Cancellations
+Cancelled transactions should not be treated as completed sales.
+Negative quantities may indicate returns or stock adjustments.
+Only valid priced sales and returns should affect revenue calculations.
+
+10. StockPulse Lite
+StockPulse Lite is a retail sales intelligence system.
+It uses historical sales data, data visualization and machine learning
+to help businesses understand sales performance.
