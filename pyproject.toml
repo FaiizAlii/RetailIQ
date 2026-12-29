@@ -7,7 +7,12 @@ dependencies = [
     "pandas",
     "numpy",
     "scikit-learn",
-    "joblib"
+    "joblib",
+    "langchain",
+    "langchain-community",
+    "langchain-groq",
+    "sentence-transformers",
+    "faiss-cpu"
 ]
 
 [tool.vercel]

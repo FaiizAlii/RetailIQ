@@ -4,3 +4,8 @@ scikit-learn
 joblib
 fastapi
 uvicorn
+langchain
+langchain-community
+langchain-groq
+sentence-transformers
+faiss-cpu
