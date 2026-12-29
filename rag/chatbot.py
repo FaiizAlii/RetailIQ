@@ -1,28 +1,62 @@
 import os
+import re
 from pathlib import Path
 
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS
 from langchain_groq import ChatGroq
-from langchain_core.prompts import ChatPromptTemplate
 
 BASE_DIR = Path(__file__).resolve().parent
 
-# Embeddings
-embeddings = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
-)
+KNOWLEDGE_FILE = BASE_DIR / "knowledge_base" / "retail_guide.txt"
 
-# Load FAISS Database
-vectorstore = FAISS.load_local(
-    str(BASE_DIR / "rag" / "faiss_index"),
-    embeddings,
-    allow_dangerous_deserialization=True
-)
 
-retriever = vectorstore.as_retriever(
-    search_kwargs={"k": 3}
-)
+# Load Knowledge Base
+with open(KNOWLEDGE_FILE, "r", encoding="utf-8") as file:
+    knowledge = file.read()
+
+
+# Split text into chunks
+def create_chunks(text, size=500, overlap=50):
+
+    chunks = []
+
+    for start in range(0, len(text), size - overlap):
+        chunk = text[start:start + size]
+
+        if chunk.strip():
+            chunks.append(chunk)
+
+    return chunks
+
+
+chunks = create_chunks(knowledge)
+
+
+# Retrieve relevant information
+def retrieve(question, k=3):
+
+    words = set(re.findall(r"\w+", question.lower()))
+
+    scores = []
+
+    for chunk in chunks:
+
+        chunk_words = set(
+            re.findall(r"\w+", chunk.lower())
+        )
+
+        score = len(words.intersection(chunk_words))
+
+        scores.append((score, chunk))
+
+    scores.sort(key=lambda x: x[0], reverse=True)
+
+    results = [
+        chunk for score, chunk in scores[:k]
+        if score > 0
+    ]
+
+    return results
+
 
 # Groq LLM
 llm = ChatGroq(
@@ -31,40 +65,31 @@ llm = ChatGroq(
     api_key=os.getenv("GROQ_API_KEY")
 )
 
-# Prompt
-prompt = ChatPromptTemplate.from_template("""
+
+def ask_question(question):
+
+    docs = retrieve(question)
+
+    context = "\n\n".join(docs)
+
+    prompt = f"""
 You are RetailIQ's AI retail assistant.
 
 Answer using only the provided context.
-If the answer is not available in the context,
-say you don't have enough information.
+If information is unavailable, say you don't have enough information.
 
 Context:
 {context}
 
 Question:
 {question}
-""")
 
-def ask_question(question):
+Answer:
+"""
 
-    docs = retriever.invoke(question)
+    response = llm.invoke(prompt)
 
-    context = "\n\n".join(
-        doc.page_content for doc in docs
-    )
-
-    sources = list(set(
-        doc.metadata.get("source", "Unknown")
-        for doc in docs
-    ))
-
-    chain = prompt | llm
-
-    response = chain.invoke({
-        "context": context,
-        "question": question
-    })
+    sources = ["retail_guide.txt"] if docs else []
 
     return response.content, sources
 
