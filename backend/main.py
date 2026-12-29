@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from rag.chatbot import ask_question
+
 
 from backend.analytics import (
     get_sales_kpis,
@@ -49,6 +49,8 @@ def home():
 
 @app.post("/ask")
 def ask(data: Question):
+
+    from rag.chatbot import ask_question
 
     answer, sources = ask_question(data.question)
 
