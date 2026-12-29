@@ -1,11 +1,25 @@
 import pandas as pd
 from pathlib import Path
+from urllib.request import urlretrieve
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_PATH = BASE_DIR / "dataset" / "online_retail_II.csv"
+DATA_DIR = BASE_DIR / "dataset"
+DATA_PATH = DATA_DIR / "online_retail_II.csv"
+
+DATA_URL = "https://huggingface.co/datasets/faiixali/retailiq-data/resolve/main/online_retail_II.csv"
+
+
+def ensure_dataset():
+    if not DATA_PATH.exists():
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        print("Downloading RetailIQ dataset...")
+        urlretrieve(DATA_URL, DATA_PATH)
+        print("Dataset downloaded successfully.")
 
 
 def get_clean_sales():
+
+    ensure_dataset()
 
     df = pd.read_csv(DATA_PATH)
     df = df.drop_duplicates()
@@ -53,6 +67,7 @@ def get_monthly_revenue():
         for _, row in monthly.iterrows()
     ]
 
+
 def get_monthly_orders():
 
     sales = get_clean_sales()
@@ -68,6 +83,7 @@ def get_monthly_orders():
         }
         for _, row in monthly.iterrows()
     ]
+
 
 def get_top_products():
 
@@ -88,6 +104,7 @@ def get_top_products():
         }
         for _, row in products.iterrows()
     ]
+
 
 def get_country_sales():
 
