@@ -24,6 +24,8 @@ import {
 
 import "./App.css";
 
+const API_BASE = "https://retailiq-backend.vercel.app";
+
 function App() {
 
   const [question, setQuestion] = useState("");
@@ -49,27 +51,27 @@ function App() {
 
   useEffect(() => {
 
-    fetch("http://127.0.0.1:8000/kpis")
+    fetch(`${API_BASE}/kpis`)
       .then(res => res.json())
       .then(data => setKpis(data))
       .catch(error => console.log(error));
 
-    fetch("http://127.0.0.1:8000/monthly-revenue")
+    fetch(`${API_BASE}/monthly-revenue`)
       .then(res => res.json())
       .then(data => setMonthlyRevenue(data))
       .catch(error => console.log(error));
 
-    fetch("http://127.0.0.1:8000/monthly-orders")
+    fetch(`${API_BASE}/monthly-orders`)
       .then(res => res.json())
       .then(data => setMonthlyOrders(data))
       .catch(error => console.log(error));
 
-    fetch("http://127.0.0.1:8000/top-products")
+    fetch(`${API_BASE}/top-products`)
       .then(res => res.json())
       .then(data => setTopProducts(data))
       .catch(error => console.log(error));
 
-    fetch("http://127.0.0.1:8000/country-sales")
+    fetch(`${API_BASE}/country-sales`)
       .then(res => res.json())
       .then(data => setCountrySales(data))
       .catch(error => console.log(error));
@@ -93,7 +95,7 @@ function App() {
 
     try {
 
-      const response = await fetch("http://127.0.0.1:8000/ask", {
+      const response = await fetch(`${API_BASE}/ask`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -140,7 +142,7 @@ function App() {
 
     try {
 
-      const response = await fetch("http://127.0.0.1:8000/predict", {
+      const response = await fetch(`${API_BASE}/predict`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
