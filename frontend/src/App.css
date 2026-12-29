@@ -425,9 +425,14 @@ header p {
     padding: 15px;
   }
 
+
   .chart-container {
     height: 280px;
   }
+
+  .tall-chart {
+  height: 450px;
+}
 
   .prediction-form {
     grid-template-columns: 1fr;

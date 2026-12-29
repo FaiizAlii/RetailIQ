@@ -35,7 +35,6 @@ function App() {
   const [topProducts, setTopProducts] = useState([]);
   const [countrySales, setCountrySales] = useState([]);
 
-  // ML Prediction States
   const [predictionInput, setPredictionInput] = useState({
     year: 2011,
     month: 12,
@@ -291,7 +290,7 @@ function App() {
 
             {monthlyRevenue.length > 0 ? (
 
-              <ResponsiveContainer width="100%" height={350}>
+              <ResponsiveContainer width="100%" height="100%">
 
                 <LineChart data={monthlyRevenue}>
 
@@ -340,7 +339,7 @@ function App() {
 
             {monthlyOrders.length > 0 ? (
 
-              <ResponsiveContainer width="100%" height={350}>
+              <ResponsiveContainer width="100%" height="100%">
 
                 <LineChart data={monthlyOrders}>
 
@@ -374,13 +373,22 @@ function App() {
           <h2>Top 10 Products</h2>
           <p>Products generating the highest revenue</p>
 
-          <div className="chart-container">
+          <div className="chart-container tall-chart">
 
             {topProducts.length > 0 ? (
 
-              <ResponsiveContainer width="100%" height={450}>
+              <ResponsiveContainer width="100%" height="100%">
 
-                <BarChart data={topProducts} layout="vertical">
+                <BarChart
+                  data={topProducts}
+                  layout="vertical"
+                  margin={{
+                    top: 10,
+                    right: 25,
+                    left: 10,
+                    bottom: 10
+                  }}
+                >
 
                   <CartesianGrid strokeDasharray="3 3" />
 
@@ -398,12 +406,18 @@ function App() {
                     tick={{ fontSize: 11 }}
                   />
 
-                  <Tooltip />
+                  <Tooltip
+                    formatter={value => [
+                      "£" + Number(value).toLocaleString("en-GB"),
+                      "Revenue"
+                    ]}
+                  />
 
                   <Bar
                     dataKey="revenue"
                     fill="#38bdf8"
                     radius={[0, 5, 5, 0]}
+                    barSize={24}
                   />
 
                 </BarChart>
@@ -423,13 +437,22 @@ function App() {
           <h2>Top 10 Countries by Revenue</h2>
           <p>Countries generating the highest sales revenue</p>
 
-          <div className="chart-container">
+          <div className="chart-container tall-chart">
 
             {countrySales.length > 0 ? (
 
-              <ResponsiveContainer width="100%" height={450}>
+              <ResponsiveContainer width="100%" height="100%">
 
-                <BarChart data={countrySales} layout="vertical">
+                <BarChart
+                  data={countrySales}
+                  layout="vertical"
+                  margin={{
+                    top: 10,
+                    right: 25,
+                    left: 10,
+                    bottom: 10
+                  }}
+                >
 
                   <CartesianGrid strokeDasharray="3 3" />
 
@@ -446,12 +469,21 @@ function App() {
                     width={120}
                   />
 
-                  <Tooltip />
+                  <Tooltip
+                    formatter={value => [
+                      "£" + Number(value).toLocaleString("en-GB", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                      }),
+                      "Revenue"
+                    ]}
+                  />
 
                   <Bar
                     dataKey="revenue"
                     fill="#a78bfa"
                     radius={[0, 5, 5, 0]}
+                    barSize={24}
                   />
 
                 </BarChart>
