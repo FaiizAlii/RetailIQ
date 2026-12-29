@@ -12,7 +12,7 @@ It provides an interactive dashboard, machine learning-based revenue prediction,
 
 ## Features
 
-- **Data Cleaning:** Handles missing values, duplicates, cancellations, and invalid transactions.
+- **Data Cleaning:** Handles duplicates, cancellations, and invalid transactions.
 - **Exploratory Data Analysis:** Visualizes important retail trends and patterns.
 - **Sales Dashboard:** Displays revenue, total orders, average order value, and sales charts.
 - **Machine Learning:** Predicts monthly revenue using Linear Regression.
@@ -24,11 +24,7 @@ It provides an interactive dashboard, machine learning-based revenue prediction,
 
 ### Main Dashboard
 
-![RetailIQ Dashboard](docs/screenshots/dashboard.png)
-
-### Monthly Revenue
-
-![Monthly Revenue](docs/screenshots/monthly-revenue.png)
+![RetailIQ Dashboard](docs/screenshots/main-dashboard.png)
 
 ### Monthly Orders
 
@@ -44,7 +40,7 @@ It provides an interactive dashboard, machine learning-based revenue prediction,
 
 ### ML Revenue Prediction
 
-![ML Prediction](docs/screenshots/ml-prediction.png)
+![ML Prediction](docs/screenshots/revenue-prediction.png)
 
 ## Technologies Used
 
@@ -75,12 +71,11 @@ RetailIQ/
 │
 ├── docs/
 │   └── screenshots/
-│       ├── dashboard.png
-│       ├── monthly-revenue.png
+│       ├── main-dashboard.png
 │       ├── monthly-orders.png
 │       ├── top-products.png
 │       ├── country-sales.png
-│       └── ml-prediction.png
+│       └── revenue-prediction.png
 │
 ├── frontend/
 │   ├── src/
