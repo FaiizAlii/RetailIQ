@@ -2,8 +2,15 @@ import pandas as pd
 from pathlib import Path
 from urllib.request import urlretrieve
 
+import os
+
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "dataset"
+
+if os.getenv("VERCEL"):
+    DATA_DIR = Path("/tmp/retailiq-data")
+else:
+    DATA_DIR = BASE_DIR / "dataset"
+
 DATA_PATH = DATA_DIR / "online_retail_II.csv"
 
 DATA_URL = "https://huggingface.co/datasets/faiixali/retailiq-data/resolve/main/online_retail_II.csv"

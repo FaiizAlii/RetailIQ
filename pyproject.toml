@@ -1,0 +1,14 @@
+[project]
+name = "retailiq-backend"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "joblib"
+]
+
+[tool.vercel]
+entrypoint = "backend.main:app"
