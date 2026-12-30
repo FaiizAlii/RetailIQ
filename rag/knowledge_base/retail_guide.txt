@@ -41,3 +41,18 @@ Only valid priced sales and returns should affect revenue calculations.
 StockPulse Lite is a retail sales intelligence system.
 It uses historical sales data, data visualization and machine learning
 to help businesses understand sales performance.
+
+11. Data Cleaning
+Data cleaning is the process of identifying and fixing incorrect,
+missing, duplicate or inconsistent data.
+
+In retail analytics, data cleaning includes:
+- Removing duplicate transactions.
+- Handling missing values.
+- Removing invalid sales records.
+- Converting dates into proper datetime format.
+- Filtering cancelled transactions.
+- Ensuring quantity and price values are valid.
+
+Data cleaning improves data quality and makes sales analysis
+and machine learning predictions more reliable.
