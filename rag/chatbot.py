@@ -3,9 +3,6 @@ import re
 from pathlib import Path
 
 from langchain_groq import ChatGroq
-from dotenv import load_dotenv
-
-load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
 
