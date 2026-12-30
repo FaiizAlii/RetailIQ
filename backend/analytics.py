@@ -132,3 +132,67 @@ def get_country_sales():
         }
         for _, row in countries.iterrows()
     ]
+
+def get_sales_data(
+    country=None,
+    search=None,
+    start_date=None,
+    end_date=None,
+    page=1,
+    page_size=20
+):
+    sales = get_clean_sales()
+
+    if country:
+        sales = sales[sales["Country"] == country]
+
+    if search:
+        sales = sales[
+            sales["Description"].astype(str).str.contains(
+                search, case=False, na=False
+            )
+        ]
+
+    if start_date:
+        sales = sales[
+            sales["InvoiceDate"] >= pd.to_datetime(start_date)
+        ]
+
+    if end_date:
+        sales = sales[
+            sales["InvoiceDate"] < (
+                pd.to_datetime(end_date) + pd.Timedelta(days=1)
+            )
+        ]
+
+    total = len(sales)
+
+    start = (page - 1) * page_size
+    sales = sales.sort_values(
+        "InvoiceDate", ascending=False
+    ).iloc[start:start + page_size]
+
+    records = []
+
+    for _, row in sales.iterrows():
+        records.append({
+            "invoice": str(row["Invoice"]),
+            "date": row["InvoiceDate"].strftime("%Y-%m-%d"),
+            "product": str(row["Description"]),
+            "quantity": int(row["Quantity"]),
+            "price": round(float(row["Price"]), 2),
+            "country": str(row["Country"]),
+            "revenue": round(float(row["Revenue"]), 2)
+        })
+
+    return {
+        "total": total,
+        "page": page,
+        "page_size": page_size,
+        "records": records
+    }
+
+
+def get_available_countries():
+    sales = get_clean_sales()
+    return sorted(sales["Country"].dropna().unique().tolist())

@@ -446,3 +446,177 @@ header p {
     width: 100%;
   }
 }
+
+/* Sales Data Table */
+
+.sales-table-section {
+  margin-top: 30px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sales-table-section h2 {
+  margin-bottom: 8px;
+}
+
+.sales-table-section p {
+  color: #9ca3af;
+  margin-bottom: 20px;
+}
+
+.sales-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sales-filters input,
+.sales-filters select {
+  background: #1f2937;
+  color: #e5e7eb;
+  border: 1px solid #374151;
+  padding: 11px;
+  border-radius: 7px;
+  outline: none;
+}
+
+.sales-filters input {
+  flex: 1;
+  min-width: 150px;
+}
+
+.sales-filters select {
+  min-width: 180px;
+}
+
+.sales-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.sales-table th,
+.sales-table td {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #374151;
+  font-size: 13px;
+}
+
+.sales-table th {
+  background: #1f2937;
+  color: #60a5fa;
+}
+
+.sales-table td {
+  color: #d1d5db;
+}
+
+.sales-table tbody tr:hover {
+  background: #1f2937;
+}
+
+.sales-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  color: #9ca3af;
+}
+
+.sales-pagination button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 0 5px;
+}
+
+.sales-pagination button:disabled {
+  background: #374151;
+  cursor: not-allowed;
+}
+
+
+/* Sales Transactions */
+
+.sales-table-section {
+  margin-top: 25px;
+  overflow: hidden;
+}
+
+.sales-table-section h2 {
+  margin-bottom: 8px;
+}
+
+.sales-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.sales-filters input,
+.sales-filters select {
+  padding: 10px 14px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #172033;
+  color: white;
+  outline: none;
+}
+
+.sales-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.sales-table th,
+.sales-table td {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #263449;
+  white-space: nowrap;
+}
+
+.sales-table th {
+  color: #60a5fa;
+  background: #172033;
+}
+
+.sales-table td {
+  color: #e2e8f0;
+}
+
+.sales-table tbody tr:hover {
+  background: #1e293b;
+}
+
+.sales-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sales-pagination button:disabled {
+  opacity: 0.4;
+}

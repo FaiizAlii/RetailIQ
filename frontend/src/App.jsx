@@ -36,6 +36,17 @@ function App() {
   const [monthlyOrders, setMonthlyOrders] = useState([]);
   const [topProducts, setTopProducts] = useState([]);
   const [countrySales, setCountrySales] = useState([]);
+  
+  const [countries, setCountries] = useState([]);
+  const [salesData, setSalesData] = useState([]);
+
+  const [countryFilter, setCountryFilter] = useState("");
+  const [productSearch, setProductSearch] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalRecords, setTotalRecords] = useState(0);
 
   const [predictionInput, setPredictionInput] = useState({
     year: 2011,
@@ -183,6 +194,43 @@ function App() {
     });
 
   };
+
+  // Fetch countries
+useEffect(() => {
+  fetch(`${API_BASE}/countries`)
+    .then(res => res.json())
+    .then(data => setCountries(data))
+    .catch(error => console.error(error));
+}, []);
+
+
+// Fetch sales data
+useEffect(() => {
+  const params = new URLSearchParams({
+    page: currentPage,
+    page_size: 20
+  });
+
+  if (countryFilter) params.set("country", countryFilter);
+  if (productSearch) params.set("search", productSearch);
+  if (startDate) params.set("start_date", startDate);
+  if (endDate) params.set("end_date", endDate);
+
+  fetch(`${API_BASE}/sales?${params.toString()}`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("Sales data fetch failed");
+      }
+      return response.json();
+    })
+    .then(data => {
+      setSalesData(data.records || []);
+      setTotalRecords(data.total || 0);
+    })
+    .catch(error => console.error("Sales Error:", error));
+
+}, [countryFilter, productSearch, startDate, endDate, currentPage]);
+
 
   return (
 
@@ -594,6 +642,130 @@ function App() {
           )}
 
         </section>
+
+        {/* Sales Data Table */}
+
+<section className="chart-card sales-table-section">
+
+  <h2>Sales Transactions</h2>
+  <p>Explore and filter retail sales records</p>
+
+  <div className="sales-filters">
+
+    <input
+      type="text"
+      placeholder="Search product..."
+      value={productSearch}
+      onChange={e => {
+        setProductSearch(e.target.value);
+        setCurrentPage(1);
+      }}
+    />
+
+    <select
+      value={countryFilter}
+      onChange={e => {
+        setCountryFilter(e.target.value);
+        setCurrentPage(1);
+      }}
+    >
+      <option value="">All Countries</option>
+      {countries.map(country => (
+        <option key={country} value={country}>
+          {country}
+        </option>
+      ))}
+    </select>
+
+    <input
+      type="date"
+      value={startDate}
+      onChange={e => {
+        setStartDate(e.target.value);
+        setCurrentPage(1);
+      }}
+    />
+
+    <input
+      type="date"
+      value={endDate}
+      onChange={e => {
+        setEndDate(e.target.value);
+        setCurrentPage(1);
+      }}
+    />
+
+  </div>
+
+  <div className="sales-table-wrapper">
+
+    <table className="sales-table">
+
+      <thead>
+        <tr>
+          <th>Invoice</th>
+          <th>Date</th>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price (£)</th>
+          <th>Country</th>
+          <th>Revenue (£)</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {salesData.map((sale, index) => (
+          <tr key={`${sale.invoice}-${index}`}>
+            <td>{sale.invoice}</td>
+            <td>{sale.date}</td>
+            <td>{sale.product}</td>
+            <td>{sale.quantity}</td>
+            <td>{sale.price.toFixed(2)}</td>
+            <td>{sale.country}</td>
+            <td>{sale.revenue.toFixed(2)}</td>
+          </tr>
+        ))}
+
+        {salesData.length === 0 && (
+          <tr>
+            <td colSpan="7">No sales records found.</td>
+          </tr>
+        )}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <div className="sales-pagination">
+
+    <span>
+      Total Records: {totalRecords.toLocaleString()}
+    </span>
+
+    <div>
+      <button
+        disabled={currentPage === 1}
+        onClick={() => setCurrentPage(prev => prev - 1)}
+      >
+        Previous
+      </button>
+
+      <span> Page {currentPage} </span>
+
+      <button
+        disabled={currentPage * 20 >= totalRecords}
+        onClick={() => setCurrentPage(prev => prev + 1)}
+      >
+        Next
+      </button>
+    </div>
+
+  </div>
+
+</section>
 
         {/* AI CHATBOT */}
 

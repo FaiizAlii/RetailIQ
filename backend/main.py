@@ -1,15 +1,15 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-
-
 
 from backend.analytics import (
     get_sales_kpis,
     get_monthly_revenue,
     get_monthly_orders,
     get_top_products,
-    get_country_sales
+    get_country_sales,
+    get_sales_data,
+    get_available_countries
 )
 
 from backend.ml_predict import predict_revenue
@@ -25,9 +25,9 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-    "http://localhost:5173",
-    "https://retail-iq-two.vercel.app"
-],
+        "http://localhost:5173",
+        "https://retail-iq-two.vercel.app"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -87,6 +87,30 @@ def top_products():
 @app.get("/country-sales")
 def country_sales():
     return get_country_sales()
+
+
+@app.get("/sales")
+def sales_data(
+    country: str = None,
+    search: str = None,
+    start_date: str = None,
+    end_date: str = None,
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=100)
+):
+    return get_sales_data(
+        country=country,
+        search=search,
+        start_date=start_date,
+        end_date=end_date,
+        page=page,
+        page_size=page_size
+    )
+
+
+@app.get("/countries")
+def available_countries():
+    return get_available_countries()
 
 
 @app.post("/predict")
