@@ -30,6 +30,7 @@ function App() {
 
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([]);
+  const [activeSection, setActiveSection] = useState("dashboard");
 
   const [kpis, setKpis] = useState(null);
   const [monthlyRevenue, setMonthlyRevenue] = useState([]);
@@ -232,6 +233,15 @@ useEffect(() => {
 }, [countryFilter, productSearch, startDate, endDate, currentPage]);
 
 
+  const navigateToSection = (sectionId) => {
+    setActiveSection(sectionId);
+
+    document.getElementById(sectionId)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  };
+
   return (
 
     <div className="app">
@@ -242,23 +252,83 @@ useEffect(() => {
 
         <nav>
 
-          <p className="active">
+          <p
+            className={activeSection === "dashboard" ? "active" : ""}
+            onClick={() => navigateToSection("dashboard")}
+            role="button"
+            tabIndex={0}
+            style={{ cursor: "pointer" }}
+            onKeyDown={e => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                navigateToSection("dashboard");
+              }
+            }}
+          >
             <LayoutDashboard /> Dashboard
           </p>
 
-          <p>
+          <p
+            className={activeSection === "sales" ? "active" : ""}
+            onClick={() => navigateToSection("sales")}
+            role="button"
+            tabIndex={0}
+            style={{ cursor: "pointer" }}
+            onKeyDown={e => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                navigateToSection("sales");
+              }
+            }}
+          >
             <ShoppingCart /> Sales
           </p>
 
-          <p>
+          <p
+            className={activeSection === "products" ? "active" : ""}
+            onClick={() => navigateToSection("products")}
+            role="button"
+            tabIndex={0}
+            style={{ cursor: "pointer" }}
+            onKeyDown={e => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                navigateToSection("products");
+              }
+            }}
+          >
             <Package /> Products
           </p>
 
-          <p>
+          <p
+            className={activeSection === "predictions" ? "active" : ""}
+            onClick={() => navigateToSection("predictions")}
+            role="button"
+            tabIndex={0}
+            style={{ cursor: "pointer" }}
+            onKeyDown={e => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                navigateToSection("predictions");
+              }
+            }}
+          >
             <TrendingUp /> Predictions
           </p>
 
-          <p>
+          <p
+            className={activeSection === "assistant" ? "active" : ""}
+            onClick={() => navigateToSection("assistant")}
+            role="button"
+            tabIndex={0}
+            style={{ cursor: "pointer" }}
+            onKeyDown={e => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                navigateToSection("assistant");
+              }
+            }}
+          >
             <Bot /> AI Assistant
           </p>
 
@@ -270,7 +340,7 @@ useEffect(() => {
 
       </aside>
 
-      <main className="main">
+      <main className="main" id="dashboard">
 
         <header>
 
@@ -418,7 +488,7 @@ useEffect(() => {
 
         {/* TOP PRODUCTS */}
 
-        <section className="chart-section">
+        <section className="chart-section" id="products">
 
           <h2>Top 10 Products</h2>
           <p>Products generating the highest revenue</p>
@@ -548,7 +618,7 @@ useEffect(() => {
 
         {/* ML PREDICTION */}
 
-        <section className="chart-section prediction-section">
+        <section className="chart-section prediction-section" id="predictions">
 
           <h2>
             <Brain /> Revenue Prediction
@@ -645,7 +715,7 @@ useEffect(() => {
 
         {/* Sales Data Table */}
 
-<section className="chart-card sales-table-section">
+<section className="chart-card sales-table-section" id="sales">
 
   <h2>Sales Transactions</h2>
   <p>Explore and filter retail sales records</p>
@@ -769,7 +839,7 @@ useEffect(() => {
 
         {/* AI CHATBOT */}
 
-        <section className="chat-section">
+        <section className="chat-section" id="assistant">
 
           <h2>
             <Bot /> RetailIQ AI Assistant
