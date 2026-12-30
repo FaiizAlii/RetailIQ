@@ -55,7 +55,41 @@ def ask(data: Question):
 
     from rag.chatbot import ask_question
 
-    answer, sources = ask_question(data.question)
+    question = data.question.lower()
+
+    kpis = get_sales_kpis()
+
+    if "average order value" in question or "aov" in question:
+        answer = (
+            f"The Average Order Value (AOV) is "
+            f"£{kpis['average_order_value']:,.2f}."
+        )
+        sources = ["Live Retail Dataset"]
+
+    elif (
+        "total revenue" in question
+        or "total sales" in question
+        or "revenue" in question
+    ):
+        answer = (
+            f"The total revenue is "
+            f"£{kpis['total_revenue']:,.2f}."
+        )
+        sources = ["Live Retail Dataset"]
+
+    elif (
+        "total orders" in question
+        or "how many orders" in question
+        or "number of orders" in question
+    ):
+        answer = (
+            f"The total number of orders is "
+            f"{kpis['total_orders']:,}."
+        )
+        sources = ["Live Retail Dataset"]
+
+    else:
+        answer, sources = ask_question(data.question)
 
     return {
         "question": data.question,
