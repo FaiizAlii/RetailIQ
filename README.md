@@ -1,167 +1,166 @@
-# RetailIQ
-### AI-Powered Retail Intelligence Platform
+# RetailIQ – Retail Intelligence Dashboard
 
-RetailIQ is an AI-powered retail analytics platform that transforms raw retail transaction data into meaningful business insights using Data Science, Machine Learning, and Retrieval-Augmented Generation (RAG).
+An AI-powered Retail Intelligence Dashboard built using Python, FastAPI, React, and Machine Learning. RetailIQ transforms retail transaction data into meaningful business insights through interactive visualizations, sales analytics, revenue prediction, and an AI-powered assistant.
 
-## Project Overview
+## 🚀 Live Demo
 
-RetailIQ analyzes the Online Retail II dataset to understand sales performance, revenue trends, product performance, and customer purchasing patterns.
-
-The platform provides an interactive dashboard, machine learning-based revenue prediction, and an AI-powered assistant for retail-related questions.
-
-## Live Application
-
-- **Frontend Dashboard:** https://retail-iq-two.vercel.app/
+- **Frontend:** https://retail-iq-two.vercel.app/
 - **Backend API:** https://retailiq-backend.vercel.app/
 - **API Documentation:** https://retailiq-backend.vercel.app/docs
 
-## Features
+## 📌 Project Overview
 
-- **Data Cleaning:** Removes duplicate transactions, cancelled invoices, and invalid sales records.
-- **Exploratory Data Analysis:** Analyzes retail trends and business patterns.
-- **Interactive Dashboard:** Displays revenue, total orders, average order value, and interactive charts.
-- **Sales Transactions:** Provides searchable transaction records with product, country, and date filters.
-- **Machine Learning:** Predicts monthly revenue using Linear Regression.
-- **AI Assistant:** Answers retail-related questions using a retrieval-based knowledge system and Groq LLM.
-- **REST API:** Provides analytics, prediction, and chatbot functionality through FastAPI.
+RetailIQ is a retail analytics application developed to analyze the Online Retail II dataset.
 
-## Technologies Used
+The system provides useful insights into retail business performance, including revenue trends, monthly orders, top-performing products, and country-wise sales.
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Data Analysis | Pandas, NumPy |
-| Data Visualization | Matplotlib, Seaborn, Recharts |
-| Machine Learning | Scikit-learn |
-| AI / RAG | LangChain, Groq |
-| Backend | FastAPI |
-| Frontend | React, Vite |
-| Model Storage | Joblib |
-| Version Control | Git, GitHub |
-| Deployment | Vercel |
+It also includes a Machine Learning model for revenue prediction and an AI Assistant that answers questions about retail business and sales concepts.
 
-## Project Structure
+## ✨ Features
 
-```text
-RetailIQ/
-│
-├── backend/
-│   ├── analytics.py
-│   ├── main.py
-│   └── ml_predict.py
-│
-├── frontend/
-│   ├── src/
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   └── main.jsx
-│   └── package.json
-│
-├── ml/
-│   ├── train_model.py
-│   └── sales_model.pkl
-│
-├── notebook/
-│   └── 01_data_understanding.ipynb
-│
-├── rag/
-│   ├── chatbot.py
-│   └── knowledge_base/
-│       └── retail_guide.txt
-│
-├── requirements.txt
-└── README.md
-```
+### 1. Interactive Dashboard
+- Total Revenue
+- Total Orders
+- Average Order Value
+- Monthly Revenue Trend
+- Monthly Orders Trend
+- Top 10 Products by Revenue
+- Top 10 Countries by Revenue
 
-## Machine Learning Model
+### 2. Sales Transactions
+- View retail transaction records.
+- Search transactions by product.
+- Filter records by country.
+- Filter sales using start and end dates.
+- Navigate through transaction pages.
 
-RetailIQ uses Linear Regression to predict monthly revenue.
+### 3. Machine Learning – Revenue Prediction
+- Predict monthly revenue using Machine Learning.
+- Uses Linear Regression.
+- Takes year, month, expected orders, and expected quantity as input.
+- Displays predicted revenue.
 
-**Input Features:**
-- Year
-- Month
-- Number of Orders
-- Quantity Sold
+### 4. AI-Powered Retail Assistant
+- Answers questions about retail business.
+- Explains sales and data analytics concepts.
+- Uses Retrieval-Augmented Generation (RAG).
+- Powered by Groq and LangChain.
+- Uses a retail knowledge base to provide relevant answers.
 
-**Model Evaluation:**
+## 🛠️ Technologies Used
 
-| Metric | Result |
-|---|---:|
-| MAE | 29,257.49 |
-| RMSE | 31,166.46 |
-| R² Score | 0.9882 |
+### Frontend
+- React.js
+- Vite
+- Recharts
+- JavaScript
+- CSS
 
-**Note:** These are the current recorded evaluation results. Further validation is recommended before real-world business use.
+### Backend
+- Python
+- FastAPI
+- Pandas
+- NumPy
+- Scikit-learn
+- Joblib
 
-## AI Assistant
+### Artificial Intelligence
+- Groq API
+- LangChain
+- Retrieval-Augmented Generation (RAG)
 
-The RetailIQ Assistant uses a retrieval-based approach to answer retail-related questions.
+### Tools & Deployment
+- Visual Studio Code
+- Git
+- GitHub
+- Vercel
 
-It retrieves relevant information from the retail knowledge base and uses the Groq language model to generate responses.
-
-Numeric questions about the dataset, such as total revenue and total orders, are answered using backend analytics rather than relying on language-model guesses.
-
-## Dataset
+## 📊 Dataset
 
 **Dataset:** Online Retail II
 
-The dataset contains historical retail transaction records.
+The dataset contains retail transaction records, including:
+- Invoice Number
+- Invoice Date
+- Product Description
+- Quantity
+- Unit Price
+- Customer Information
+- Country
 
-**Dataset Source:**
+Dataset Source:
 
-https://huggingface.co/datasets/faiixali/retailiq-data
+https://huggingface.co/datasets/faiixali/retailiq-data/resolve/main/online_retail_II.csv
 
-The application uses the dataset for cleaning, analysis, dashboard metrics, and machine learning.
+## 📸 Project Screenshots
 
-## Installation & Setup
+### 1. Dashboard & Monthly Revenue
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Monthly Orders
+![Monthly Orders](screenshots/monthly_orders.png)
+
+### 3. Top 10 Products
+![Top Products](screenshots/top_products.png)
+
+### 4. Country Sales
+![Country Sales](screenshots/country_sales.png)
+
+### 5. Revenue Prediction
+![Revenue Prediction](screenshots/prediction.png)
+
+### 6. Sales Transactions
+![Sales Transactions](screenshots/sales.png)
+
+### 7. RetailIQ AI Assistant
+![AI Assistant](screenshots/assistant.png)
+
+## ⚙️ Installation & Setup
+
+Follow these steps to run RetailIQ locally.
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/FaiizAlii/RetailIQ.git
+```
+
+### 2. Open the Project Folder
+
+```bash
 cd RetailIQ
 ```
 
-### 2. Create a Virtual Environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it on Windows:
+### 4. Activate Virtual Environment
 
-```cmd
+Windows:
+
+```bash
 venv\Scripts\activate
 ```
 
-### 3. Install Backend Dependencies
+### 5. Install Backend Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure Environment Variables
-
-Create a `.env` file in the project root and add your Groq API key:
-
-```env
-GROQ_API_KEY=your_groq_api_key
-```
-
-Keep your API key private. Never upload the `.env` file to GitHub.
-
-### 5. Start the Backend
-
-From the project root:
+### 6. Run the Backend
 
 ```bash
 uvicorn backend.main:app --reload
 ```
 
-Backend API:
+Backend will run at:
 
 ```text
-http://127.0.0.1:8000/
+http://127.0.0.1:8000
 ```
 
 API documentation:
@@ -170,40 +169,101 @@ API documentation:
 http://127.0.0.1:8000/docs
 ```
 
-### 6. Start the Frontend
+### 7. Run the Frontend
 
 Open another terminal:
 
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Frontend:
+Frontend will run at:
 
 ```text
-http://localhost:5173/
+http://localhost:5173
 ```
 
-## Project Status
+## 🔗 API Endpoints
 
-The core RetailIQ application has been implemented and deployed.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Backend status |
+| POST | `/ask` | AI Assistant |
+| GET | `/kpis` | Dashboard KPIs |
+| GET | `/monthly-revenue` | Monthly revenue data |
+| GET | `/monthly-orders` | Monthly order data |
+| GET | `/top-products` | Top products |
+| GET | `/country-sales` | Country-wise sales |
+| GET | `/sales` | Sales transactions |
+| GET | `/countries` | Available countries |
+| POST | `/predict` | Revenue prediction |
 
-Completed components include:
+## 📈 Dashboard Results
 
-- Data cleaning and analytics
-- Interactive React dashboard
-- Sales transaction filtering
-- Machine learning revenue prediction
-- RAG-based AI assistant
-- FastAPI backend integration
-- Frontend and backend deployment
-- Functional dashboard navigation
+The deployed dashboard currently displays:
 
-## Author
+| Metric | Result |
+|---|---:|
+| Total Revenue | £20,476,260.45 |
+| Total Orders | 40,077 |
+| Average Order Value | £510.92 |
 
-Developed as an individual Introduction to Data Science semester project.
+## 🤖 Machine Learning
 
-**GitHub Repository:**  
-https://github.com/FaiizAlii/RetailIQ
+RetailIQ uses a Linear Regression model to predict monthly revenue.
+
+The model uses the following input features:
+
+- Year
+- Month
+- Expected Orders
+- Expected Quantity
+
+The predicted revenue is displayed on the dashboard to support retail business analysis.
+
+## 🧠 AI Assistant
+
+The RetailIQ AI Assistant uses Retrieval-Augmented Generation (RAG).
+
+It combines a retail knowledge base with a language model to answer questions related to retail analytics, sales, and data cleaning.
+
+Technologies:
+- LangChain
+- Groq
+- RAG
+
+## 🎯 Project Objectives
+
+- Analyze retail transaction data.
+- Understand sales and revenue trends.
+- Identify top-performing products and countries.
+- Build a Machine Learning model for revenue prediction.
+- Implement an AI-powered assistant.
+- Present business insights through an interactive dashboard.
+
+## 👨‍💻 Author
+
+**Faiz Ali**
+
+BS Data Science  
+University of the Punjab
+
+GitHub: https://github.com/FaiizAlii/RetailIQ
+
+## 📌 Project Status
+
+**Completed and Deployed**
+
+RetailIQ is available online through Vercel.
