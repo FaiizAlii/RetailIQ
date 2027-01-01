@@ -66,6 +66,7 @@ llm = ChatGroq(
 )
 
 
+# Ask Question
 def ask_question(question):
 
     docs = retrieve(question)
@@ -73,15 +74,33 @@ def ask_question(question):
     context = "\n\n".join(docs)
 
     prompt = f"""
-You are RetailIQ's AI retail assistant.
+You are RetailIQ's AI assistant.
 
-Answer using only the provided context.
-If information is unavailable, say you don't have enough information.
+You can answer questions about:
+- Artificial Intelligence
+- Machine Learning
+- Data Science
+- Python and programming
+- Technology
+- Retail and business analytics
+- The RetailIQ project
 
-Context:
+Instructions:
+
+1. For general knowledge questions, use your own knowledge.
+2. For retail-specific questions, use the provided knowledge base.
+3. Never invent live sales figures or dataset statistics.
+4. If specific retail information is unavailable, explain that clearly.
+5. Give clear, accurate and easy-to-understand answers.
+6. If the question is unrelated to retail, answer it normally
+   using your general knowledge.
+
+Knowledge Base Context:
+
 {context}
 
 Question:
+
 {question}
 
 Answer:
@@ -89,14 +108,15 @@ Answer:
 
     response = llm.invoke(prompt)
 
-    sources = ["retail_guide.txt"] if docs else []
+    sources = ["retail_guide.txt"] if docs else ["General AI Knowledge"]
 
     return response.content, sources
 
 
+# Testing
 if __name__ == "__main__":
 
-    question = "What is Average Order Value?"
+    question = "What is Artificial Intelligence?"
 
     answer, sources = ask_question(question)
 
