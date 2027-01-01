@@ -83,17 +83,18 @@ You can answer questions about:
 - Python and programming
 - Technology
 - Retail and business analytics
+- Data cleaning
 - The RetailIQ project
 
 Instructions:
 
-1. For general knowledge questions, use your own knowledge.
-2. For retail-specific questions, use the provided knowledge base.
+1. Answer general knowledge questions using your own knowledge.
+2. Use the provided context when it is relevant.
 3. Never invent live sales figures or dataset statistics.
 4. If specific retail information is unavailable, explain that clearly.
 5. Give clear, accurate and easy-to-understand answers.
-6. If the question is unrelated to retail, answer it normally
-   using your general knowledge.
+6. Do not claim that information came from a source
+   unless that source was actually used.
 
 Knowledge Base Context:
 
@@ -108,7 +109,11 @@ Answer:
 
     response = llm.invoke(prompt)
 
-    sources = ["retail_guide.txt"] if docs else ["General AI Knowledge"]
+    # Source attribution
+    if docs:
+        sources = ["retail_guide.txt"]
+    else:
+        sources = ["General AI Knowledge"]
 
     return response.content, sources
 
